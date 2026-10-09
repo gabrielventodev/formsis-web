@@ -51,11 +51,29 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       paso = ancho < 700 ? 24 : 30;
     }
+    // Zonas sin puntos: detrás de los chips, la ficha y los textos del hero, para que no se mezclen con ellos.
+    var tapados = $$(".chips, .ficha, .antetitulo, h1 .linea, .bajada, .hero-cta, .hero-sellos"), huecos = [];
+    function medirHuecos() {
+      var base = lienzo.getBoundingClientRect();
+      huecos = tapados.map(function (el) {
+        var r = el.getBoundingClientRect();
+        return { x1: r.left - base.left - 12, y1: r.top - base.top - 12, x2: r.right - base.left + 12, y2: r.bottom - base.top + 12 };
+      });
+    }
+    function tapado(x, y) {
+      for (var i = 0; i < huecos.length; i++) {
+        var h = huecos[i];
+        if (x > h.x1 && x < h.x2 && y > h.y1 && y < h.y2) return true;
+      }
+      return false;
+    }
     function dibujar(t) {
       ctx.clearRect(0, 0, ancho, alto);
       var seg = (t - t0) / 1000;
+      medirHuecos();
       for (var y = paso / 2; y < alto; y += paso) {
         for (var x = paso / 2; x < ancho; x += paso) {
+          if (tapado(x, y)) continue;
           var dx = x - raton.x, dy = y - raton.y;
           var d = Math.sqrt(dx * dx + dy * dy);
           var cerca = Math.max(0, 1 - d / 170);

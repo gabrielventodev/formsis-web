@@ -6,6 +6,18 @@ Sitio de presentación de Formsis: **https://formsis.com**
 - `informacion.html`: toda la información del producto
 - `terminos.html` y `privacidad.html`: textos legales (borrador, revisar con un abogado)
 - `404.html`, `estilos.css`, `app.js`, `fuentes/`, `img/`
+- `en/`: la versión en inglés (`index`, `about`, `terms`, `privacy`, `404`)
+
+## Idioma
+
+Español es el idioma por defecto. Cada página en español tiene su par en inglés en `/en/`
+(`/informacion` ↔ `/en/about`, `/terminos` ↔ `/en/terms`, `/privacidad` ↔ `/en/privacy`), enlazadas
+con `hreflang` y con el selector ES/EN de la cabecera y el pie. Si cambias un texto, cámbialo en las dos.
+Los textos que arma `app.js` (la ficha de prueba, la prueba de vida…) también vienen en los dos idiomas.
+
+El cambio automático lo hace Caddy (Caddyfile de formsis-v2): redirige a `/en/` a quien viene de un país
+angloparlante según la cabecera `CF-IPCountry` de Cloudflare, salvo que su navegador pida español. El
+selector lleva `?idioma=es` o `?idioma=en`, que Caddy guarda en la cookie `idioma` y que manda sobre el país.
 
 HTML, CSS y JavaScript sin compilar ni dependencias. Sin scripts ni estilos en línea, porque el
 servidor usa una CSP estricta (`script-src 'self'; style-src 'self'`): cualquier cambio de estilo

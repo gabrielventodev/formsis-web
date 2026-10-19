@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alta de inquilinos y garantes para inmobiliarias · Formsis</title>
+  <meta name="description" content="Para inmobiliarias: inquilino y garantes cargan datos, DNI y recibos de sueldo desde el celular con un solo enlace, y hacen la prueba de vida. Vos revisás, pedís lo que falta y aprobás.">
+  <meta name="theme-color" content="#0f1c2e">
+  <link rel="canonical" href="https://formsis.com/inmobiliarias">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://formsis.com/inmobiliarias">
+  <meta property="og:title" content="Alta de inquilinos y garantes para inmobiliarias · Formsis">
+  <meta property="og:description" content="Un enlace por alquiler: datos, DNI, recibos y garantías desde el celular, con prueba de vida. Cada legajo ordenado y sin perseguir a nadie por WhatsApp.">
+  <meta property="og:image" content="https://formsis.com/img/formsis-icono-512.png">
+  <meta property="og:locale" content="es_AR">
+  <link rel="icon" href="/img/formsis-simbolo.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/formsis-icono-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/formsis-icono-180.png">
+  <link rel="preload" href="/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="envoltura">
+    <a class="nav-logo" href="/" aria-label="Formsis, inicio"><img src="/img/formsis-logo-negativo.svg" alt="Formsis" width="128" height="30"></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#como">Cómo funciona</a>
+      <a href="#formulario">Qué se pide</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="idioma" href="/en/?idioma=en" hreflang="en" lang="en" aria-label="English version (home page)">EN</a>
+      <a class="boton boton-sello boton-chico" href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Pedir demo</a>
+    </nav>
+  </div>
+  <div class="progreso" id="progreso"></div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1. Hero -->
+  <section class="hero hero-sector oscuro">
+    <canvas id="campo" aria-hidden="true"></canvas>
+    <div class="envoltura hero-grid">
+      <div>
+        <p class="antetitulo">Inmobiliarias · Alquileres</p>
+        <h1>
+          <span class="linea">Inquilino y garantes,</span>
+          <span class="linea">con todos los papeles,</span>
+          <span class="linea"><em>sin perseguir a nadie.</em></span>
+        </h1>
+        <p class="bajada">Mandás un enlace. Cada persona carga sus datos, su DNI y sus recibos de sueldo desde el celular, y confirma con la cámara que es quien dice ser. Vos revisás todo junto y aprobás.</p>
+        <div class="hero-cta">
+          <a class="boton boton-sello" href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Pedir una demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="boton boton-linea" href="#como">Ver cómo funciona</a>
+        </div>
+        <div class="hero-sellos"><span>Un enlace por alquiler</span><span>Prueba de vida por persona</span><span>Sin fotos por WhatsApp</span></div>
+      </div>
+
+      <div class="ficha legajo" aria-hidden="true">
+        <div class="ficha-cabeza">
+          <strong>Alquiler · Corrientes 1234, 5° B</strong>
+          <span class="estado" data-e="revision">En revisión</span>
+        </div>
+        <div class="barra"><i></i></div>
+        <ul class="legajo-lista">
+          <li><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Inquilina · Camila F.</b><small>Datos, DNI y prueba de vida</small></div><span class="mono">18:04</span></li>
+          <li><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Recibos de sueldo</b><small>Últimos 3 meses</small></div><span class="mono">18:07</span></li>
+          <li><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Garante · Jorge F.</b><small>Datos, DNI y prueba de vida</small></div><span class="mono">20:31</span></li>
+          <li class="obs"><span class="marca">!</span><div><b>Garantía propietaria</b><small>Falta una hoja de la escritura</small></div><span class="mono">09:15</span></li>
+        </ul>
+        <div class="ficha-pie">
+          <small>4 de 5 completos</small>
+          <span class="enviar">Aprobar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Cómo se hace hoy -->
+  <section class="seccion" id="hoy">
+    <div class="envoltura">
+      <p class="antetitulo aparece">Cómo se hace hoy</p>
+      <h2 class="titulo aparece" data-retraso="1">Un alquiler,<br>veinte mensajes.</h2>
+      <p class="sector-intro aparece" data-retraso="2">Para firmar un contrato hacen falta los datos del inquilino, los de cada garante, los DNI, los recibos de sueldo y los papeles de la garantía. Casi siempre llegan así:</p>
+      <div class="sector-grid">
+        <article class="tesela tesela-texto aparece">
+          <span class="sector-glifo">IMG_2041.jpg ×9</span>
+          <div><h3>Fotos por WhatsApp.</h3><p>El DNI llega en tres fotos borrosas, los recibos en otro chat y el garante manda lo suyo una semana después.</p></div>
+        </article>
+        <article class="tesela tesela-texto aparece" data-retraso="1">
+          <span class="sector-glifo">¿es él?</span>
+          <div><h3>¿Quién mandó esto?</h3><p>Con una foto del DNI no sabés si quien la manda es esa persona o alguien que tiene la foto.</p></div>
+        </article>
+        <article class="tesela tesela-texto aparece" data-retraso="2">
+          <span class="sector-glifo">carpeta incompleta</span>
+          <div><h3>Carpetas que no cierran.</h3><p>Cada alquiler queda repartido entre el correo, el celular de alguien y una carpeta. Cuando falta algo, nadie sabe qué.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cómo funciona -->
+  <section class="seccion oscuro" id="como">
+    <div class="envoltura">
+      <p class="antetitulo aparece">Cómo funciona</p>
+      <h2 class="titulo aparece" data-retraso="1">Tres pasos.<br>Un legajo por alquiler.</h2>
+      <ol class="sector-pasos">
+        <li class="sector-paso aparece">
+          <div class="paso-visual" aria-hidden="true"><div class="enlace">formsis.com/f/<b>alquiler</b></div></div>
+          <span class="num">01</span>
+          <h3>Mandás un enlace</h3>
+          <p>Uno por alquiler, por WhatsApp o por correo. Nadie crea cuenta ni instala nada, y se puede dejar a medias y seguir después.</p>
+        </li>
+        <li class="sector-paso aparece" data-retraso="1">
+          <div class="paso-visual" aria-hidden="true">
+            <svg class="dni-mini" viewBox="0 0 120 76"><rect width="120" height="76" rx="9" fill="#e6ecf1"/><rect x="10" y="10" width="44" height="6" rx="3" fill="#a3b3c4"/><circle cx="30" cy="46" r="13" fill="#c9d6e3"/><rect x="54" y="36" width="54" height="6" rx="3" fill="#a3b3c4"/><rect x="54" y="48" width="40" height="6" rx="3" fill="#c9d6e3"/><rect x="54" y="60" width="48" height="6" rx="3" fill="#c9d6e3"/></svg>
+            <span class="ovalo-mini"></span>
+            <span class="estado" data-e="aprobado">Persona real</span>
+          </div>
+          <span class="num">02</span>
+          <h3>Cada uno completa lo suyo</h3>
+          <p>Inquilino y garantes cargan sus datos, el DNI, los recibos y los papeles de la garantía desde el celular. Unos segundos frente a la cámara confirman que cada uno es quien dice ser.</p>
+        </li>
+        <li class="sector-paso aparece" data-retraso="2">
+          <div class="paso-visual" aria-hidden="true">
+            <div class="estados"><span class="estado" data-e="revision">Falta un recibo</span><span class="estado" data-e="aprobado">Aprobado</span></div>
+          </div>
+          <span class="num">03</span>
+          <h3>Revisás y aprobás</h3>
+          <p>Ves todo junto en el panel. Si falta un recibo o una hoja de la escritura, lo marcás y esa persona corrige solo eso. Cuando está completo, aprobás.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Qué pide el formulario -->
+  <section class="seccion" id="formulario">
+    <div class="envoltura">
+      <p class="antetitulo aparece">Qué se pide</p>
+      <h2 class="titulo aparece" data-retraso="1">Un formulario<br>de ejemplo.</h2>
+      <div class="sector-campos">
+        <div class="grupo-campos aparece">
+          <h3>Inquilino</h3>
+          <ul>
+            <li>Nombre y apellido <span>Texto</span></li>
+            <li>DNI <span>DNI</span></li>
+            <li>CUIL <span>Número</span></li>
+            <li>Fecha de nacimiento <span>Fecha</span></li>
+            <li>Teléfono <span>Teléfono</span></li>
+            <li>Email <span>Email</span></li>
+            <li>Domicilio actual <span>Dirección</span></li>
+            <li>Empleador y antigüedad <span>Texto</span></li>
+            <li>Ingreso mensual <span>Monto ARS</span></li>
+          </ul>
+        </div>
+        <div class="grupo-campos aparece" data-retraso="1">
+          <h3>Cada garante</h3>
+          <p>Se agregan tantos como pida el contrato.</p>
+          <ul>
+            <li>Nombre y apellido <span>Texto</span></li>
+            <li>DNI <span>DNI</span></li>
+            <li>Teléfono y email <span>Teléfono</span></li>
+            <li>Domicilio <span>Dirección</span></li>
+            <li>Tipo de garantía <span>Opción</span></li>
+            <li>Ingreso mensual <span>Monto ARS</span></li>
+          </ul>
+        </div>
+        <div class="grupo-campos aparece" data-retraso="2">
+          <h3>Documentos</h3>
+          <ul>
+            <li>DNI, frente y dorso <span>Archivo</span></li>
+            <li>Últimos 3 recibos de sueldo <span>Archivo</span></li>
+            <li>Constancia de monotributo o ganancias, si corresponde <span>Archivo</span></li>
+            <li>Escritura de la propiedad en garantía <span>Archivo</span></li>
+            <li>Póliza de seguro de caución, si corresponde <span>Archivo</span></li>
+          </ul>
+        </div>
+        <div class="grupo-campos aparece" data-retraso="3">
+          <h3>Verificación y cierre</h3>
+          <ul>
+            <li>Prueba de vida de cada persona <span>Cámara</span></li>
+            <li>Declaración de que los datos son ciertos <span>Casilla</span></li>
+            <li>Firma <span>Firma</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="sector-nota">Es un punto de partida: lo ajustamos a lo que pide tu inmobiliaria. Agregás, sacás o cambiás campos cuando quieras, por ejemplo si un propietario pide algo más.</p>
+    </div>
+  </section>
+
+  <!-- 5. Panel -->
+  <section class="seccion" id="panel">
+    <div class="envoltura">
+      <p class="antetitulo aparece">Panel de revisión</p>
+      <h2 class="titulo aparece" data-retraso="1">Cada alquiler,<br>ordenado.</h2>
+      <div class="sector-grid">
+        <article class="tesela tesela-osc aparece">
+          <ol class="bitacora">
+            <li><span>11:40</span><b>aprobó</b> Martín S.</li>
+            <li><span>10:22</span><b>reenvió</b> garante</li>
+            <li><span>09:15</span><b>observó</b> «Escritura»</li>
+            <li><span>20:31</span><b>envió</b> garante</li>
+            <li><span>18:04</span><b>envió</b> inquilina</li>
+          </ol>
+          <div><h3>Historial de cada paso.</h3><p>Quién mandó qué, qué se pidió corregir y quién aprobó, con fecha y hora.</p></div>
+        </article>
+        <article class="tesela aparece" data-retraso="1">
+          <div class="observado"><div class="caja">recibos_jul_ago.pdf</div><span class="nota">Falta el recibo de septiembre</span></div>
+          <div><h3>Pedís solo lo que falta.</h3><p>La persona recibe un enlace, corrige eso y lo vuelve a mandar. Sin explicar todo de nuevo.</p></div>
+        </article>
+        <article class="tesela aparece" data-retraso="2">
+          <div class="exporta"><span>documentos <b>descargar</b></span><span>alquileres.csv <b>exportar</b></span><span>servidor <b>propio</b></span></div>
+          <div><h3>Todo en un lugar.</h3><p>Los datos y documentos quedan en la infraestructura de Formsis, no en el celular de un empleado.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Preguntas -->
+  <section class="seccion" id="preguntas">
+    <div class="envoltura">
+      <p class="antetitulo aparece">Preguntas frecuentes</p>
+      <h2 class="titulo aparece" data-retraso="1">Lo que suelen<br>preguntarnos.</h2>
+      <div class="sector-faq">
+        <details><summary>¿Qué pasa con los datos personales de inquilinos y garantes?</summary><p>Se tratan según la Ley 25.326 de Protección de Datos Personales. Tu inmobiliaria es la responsable de esos datos y Formsis los procesa solo para prestarte el servicio, sin compartirlos con terceros para fines propios. El detalle está en la <a href="/privacidad">política de privacidad</a>.</p></details>
+        <details><summary>¿El inquilino tiene que instalar algo?</summary><p>No. Abre el enlace en el navegador del celular, completa y manda. La prueba de vida usa la cámara del mismo celular.</p></details>
+        <details><summary>¿Cuánto tarda en armarse?</summary><p>Partimos de un formulario como el de esta página y lo ajustamos con vos a lo que pide tu inmobiliaria. Suele quedar listo para mandar el primer enlace en pocos días.</p></details>
+        <details><summary>¿Puedo probarlo antes?</summary><p>Sí. Hacemos un piloto sin costo y sin permanencia con algunos alquileres reales. Si no te sirve, lo dejás.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Armamos un plan a medida según la cantidad de alquileres por mes y lo que necesites. Lo vemos juntos en la demo.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Cierre -->
+  <section class="seccion oscuro cierre">
+    <img class="cierre-marca" src="/img/formsis-simbolo-claro.svg" alt="" aria-hidden="true">
+    <div class="envoltura">
+      <h2 class="titulo aparece">El próximo contrato, <em>con la carpeta completa.</em></h2>
+      <div class="hero-cta aparece" data-retraso="1">
+        <a class="boton boton-sello" href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Pedir una demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="boton boton-linea" href="/informacion">Leer todo sobre Formsis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie-grid">
+      <img src="/img/formsis-logo-negativo.svg" alt="Formsis" width="120" height="28">
+      <nav aria-label="Pie de página">
+        <a href="/informacion">Información</a>
+        <a href="/terminos">Términos y condiciones</a>
+        <a href="/privacidad">Política de privacidad</a>
+        <a href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Contacto</a>
+        <a href="/en/?idioma=en" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+    <p class="pie-sectores"><a href="/contadores">Para contadores</a> · <a href="/inmobiliarias">Para inmobiliarias</a></p>
+    <div class="pie-legal"><span>© <span id="anio">2026</span> Formsis</span><span class="mono">Del formulario a la aprobación.</span></div>
+  </div>
+</footer>
+</body>
+</html>

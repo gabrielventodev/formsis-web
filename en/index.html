@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formsis · From form to approval</title>
+  <meta name="description" content="Formsis is the digital onboarding platform for businesses and individuals: build forms, share them with a link, verify identity with a liveness check and approve as a team.">
+  <meta name="theme-color" content="#0f1c2e">
+  <meta property="og:title" content="Formsis · From form to approval">
+  <meta property="og:description" content="Digital customer onboarding: forms, liveness checks and approvals in one place.">
+  <meta property="og:image" content="/img/formsis-icono-512.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_AR">
+  <link rel="alternate" hreflang="es" href="https://formsis.com/">
+  <link rel="alternate" hreflang="en" href="https://formsis.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://formsis.com/">
+  <link rel="icon" href="/img/formsis-simbolo.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/formsis-icono-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/formsis-icono-180.png">
+  <link rel="preload" href="/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="envoltura">
+    <a class="nav-logo" href="/en/" aria-label="Formsis, home"><img src="/img/formsis-logo-negativo.svg" alt="Formsis" width="128" height="30"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#como">How it works</a>
+      <a href="#vida">Liveness check</a>
+      <a href="/en/about">All about Formsis</a>
+      <a class="idioma" href="/?idioma=es" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+      <a class="boton boton-sello boton-chico" href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Book a demo</a>
+    </nav>
+  </div>
+  <div class="progreso" id="progreso"></div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1. Hero: build a form and approve it -->
+  <section class="hero oscuro">
+    <canvas id="campo" aria-hidden="true"></canvas>
+    <div class="envoltura hero-grid">
+      <div>
+        <p class="antetitulo">Digital onboarding · KYB · KYC</p>
+        <h1>
+          <span class="linea">From form</span>
+          <span class="linea">to</span>
+          <span class="linea"><span class="aprob">approval<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 70 6, 150 4, 296 14"/></svg></span>.</span>
+        </h1>
+        <p class="bajada">Build, share, verify and approve. No more PDFs over email.</p>
+        <div class="hero-cta">
+          <a class="boton boton-sello" href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Book a demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="boton boton-linea" href="#como">See how it works</a>
+        </div>
+        <div class="hero-sellos"><span>In-house biometrics</span><span>Data on your servers</span><span>Made in Latin America</span></div>
+      </div>
+
+      <div class="juguete" aria-label="Try it: build a form">
+        <div class="chips" id="chips" role="group" aria-label="Tap or drag a field to add it">
+          <button class="chip" draggable="true" data-campo="nombre"><span class="glifo">Aa</span>Name</button>
+          <button class="chip" draggable="true" data-campo="rut"><span class="glifo">ID</span>ID number</button>
+          <button class="chip" draggable="true" data-campo="telefono"><span class="glifo">+54</span>Phone</button>
+          <button class="chip" draggable="true" data-campo="documento"><span class="glifo">.pdf</span>Document</button>
+          <button class="chip" draggable="true" data-campo="firma"><span class="glifo">~</span>Signature</button>
+          <button class="chip" draggable="true" data-campo="vida"><span class="glifo">◎</span>Liveness check</button>
+        </div>
+        <div class="ficha" id="ficha">
+          <div class="ficha-cabeza">
+            <strong>New customer</strong>
+            <span class="estado" id="estadoFicha">Draft</span>
+          </div>
+          <div class="barra"><i id="barraFicha"></i></div>
+          <ul class="campos" id="campos" aria-live="polite">
+            <li class="vacio" id="vacio"><span class="mono">+</span>Tap or drag fields here</li>
+          </ul>
+          <div class="ficha-pie">
+            <small id="contador">0 fields</small>
+            <button class="enviar" id="enviar" disabled>Submit</button>
+          </div>
+          <div class="timbre" aria-hidden="true">
+            <svg class="sello-circ" viewBox="0 0 200 200">
+              <defs><path id="circTexto" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+              <circle cx="100" cy="100" r="94" fill="none" stroke="#0b7a50" stroke-width="5"/>
+              <circle cx="100" cy="100" r="58" fill="#22c17f"/>
+              <path d="M74 101l18 18 36-38" fill="none" stroke="#0f1c2e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <text font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" letter-spacing="5" fill="#0b7a50"><textPath href="#circTexto">APPROVED · FORMSIS · APPROVED · FORMSIS ·</textPath></text>
+            </svg>
+            <button class="boton boton-tinta boton-chico reiniciar" id="reiniciar">Build another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How it works -->
+  <section class="seccion" id="como">
+    <div class="envoltura">
+      <p class="antetitulo aparece">How it works</p>
+      <h2 class="titulo aparece" data-retraso="1">Four steps.<br>Zero paperwork.</h2>
+      <div class="relato">
+        <ol class="pasos" id="pasos">
+          <li class="paso" data-escena="0"><span class="num">01</span><h3>Build</h3><p>Drag fields. Publish in minutes.</p></li>
+          <li class="paso" data-escena="1"><span class="num">02</span><h3>Share</h3><p>A link or a QR code. No accounts or passwords.</p></li>
+          <li class="paso" data-escena="2"><span class="num">03</span><h3>Verify</h3><p>Liveness check with the phone camera.</p></li>
+          <li class="paso" data-escena="3"><span class="num">04</span><h3>Approve</h3><p>As a team, in stages, with a full history.</p></li>
+        </ol>
+        <div class="escenario-col">
+          <div class="escenario">
+            <div class="pantalla" aria-hidden="true">
+              <div class="escena on">
+                <div class="constructor">
+                  <div class="paleta"><span>Aa Text</span><span>ID number</span><span>@ Email</span><span>$ Amount</span><span>.pdf</span><span>~ Signature</span></div>
+                  <div class="lienzo">
+                    <div class="fila"><b></b><i></i></div>
+                    <div class="fila sel"><b></b><i></i></div>
+                    <div class="fila"><b></b><i></i></div>
+                    <div class="fila"><b></b><i></i></div>
+                  </div>
+                </div>
+              </div>
+              <div class="escena">
+                <div class="compartir">
+                  <div class="enlace">formsis.com/f/<b>new-customer</b></div>
+                  <div class="qr" id="qr"></div>
+                  <div class="avion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Magic link sent</div>
+                </div>
+              </div>
+              <div class="escena">
+                <div class="verifica">
+                  <svg viewBox="0 0 240 300">
+                    <defs>
+                      <linearGradient id="gradBarrido" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22c17f" stop-opacity="0"/><stop offset="1" stop-color="#22c17f" stop-opacity="0.45"/></linearGradient>
+                      <clipPath id="clipOvalo"><ellipse cx="120" cy="145" rx="92" ry="122"/></clipPath>
+                    </defs>
+                    <ellipse cx="120" cy="145" rx="92" ry="122" fill="#1d324d"/>
+                    <g clip-path="url(#clipOvalo)">
+                      <ellipse cx="120" cy="128" rx="50" ry="62" fill="#2c4566"/>
+                      <ellipse cx="120" cy="300" rx="96" ry="80" fill="#2c4566"/>
+                      <rect class="barrido" x="20" y="-10" width="200" height="40"/>
+                    </g>
+                    <ellipse class="anillo" cx="120" cy="145" rx="100" ry="130"/>
+                    <circle class="hito" cx="101" cy="120" r="3.2"/>
+                    <circle class="hito" cx="139" cy="120" r="3.2"/>
+                    <circle class="hito" cx="120" cy="140" r="3.2"/>
+                    <circle class="hito" cx="106" cy="160" r="3.2"/>
+                    <circle class="hito" cx="134" cy="160" r="3.2"/>
+                  </svg>
+                  <span class="veredicto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Real person</span>
+                </div>
+              </div>
+              <div class="escena">
+                <div class="cadena" id="cadena">
+                  <div class="nivel"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><b>Sales<small>Valentina M.</small></b><span class="mono">09:12</span></div>
+                  <div class="union"></div>
+                  <div class="nivel"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><b>Compliance<small>Diego R.</small></b><span class="mono">10:47</span></div>
+                  <div class="union"></div>
+                  <div class="nivel"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><b>Management<small>Ana P.</small></b><span class="mono">11:03</span></div>
+                  <span class="estado" data-e="revision" id="estadoCadena">In review</span>
+                </div>
+              </div>
+            </div>
+            <div class="puntos-paso" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Field types -->
+  <section class="seccion oscuro" id="campos-tipos">
+    <div class="envoltura">
+      <div class="tipos-cabeza">
+        <div>
+          <p class="antetitulo aparece">Form builder</p>
+          <h2 class="titulo aparece" data-retraso="1">A field type<br>for everything.</h2>
+        </div>
+        <div class="cifra aparece" data-retraso="2" aria-hidden="true"><span data-cuenta="27">27</span></div>
+      </div>
+      <div class="rejilla" id="rejilla">
+        <div class="tipo"><span class="g">Aa</span><span>Short text</span></div>
+        <div class="tipo"><span class="g">¶</span><span>Long text</span></div>
+        <div class="tipo"><span class="g">@</span><span>Email</span></div>
+        <div class="tipo"><span class="g">+54</span><span>Phone</span></div>
+        <div class="tipo"><span class="g">://</span><span>Website</span></div>
+        <div class="tipo"><span class="g">#12</span><span>Address</span></div>
+        <div class="tipo"><span class="g">123</span><span>Number</span></div>
+        <div class="tipo"><span class="g">$</span><span>Amount</span></div>
+        <div class="tipo"><span class="g">12/31</span><span>Date</span></div>
+        <div class="tipo"><span class="g">09:30</span><span>Time</span></div>
+        <div class="tipo"><span class="g">31·09</span><span>Date and time</span></div>
+        <div class="tipo"><span class="g">1–5</span><span>Scale</span></div>
+        <div class="tipo"><span class="g">Y/N</span><span>Yes / No</span></div>
+        <div class="tipo"><span class="g">◉</span><span>Single choice</span></div>
+        <div class="tipo"><span class="g">▾</span><span>Dropdown</span></div>
+        <div class="tipo"><span class="g">☰</span><span>Multiple choice</span></div>
+        <div class="tipo"><span class="g">☑</span><span>Checkbox</span></div>
+        <div class="tipo"><span class="g">AR</span><span>Country</span></div>
+        <div class="tipo"><span class="g">ID</span><span>National ID</span></div>
+        <div class="tipo"><span class="g">.pdf</span><span>File</span></div>
+        <div class="tipo"><span class="g">~</span><span>Signature</span></div>
+        <div class="tipo"><span class="g">◎</span><span>Liveness check</span></div>
+        <div class="tipo"><span class="g">×n</span><span>Repeating group</span></div>
+        <div class="tipo diseno"><span class="g">H1</span><span>Heading</span></div>
+        <div class="tipo diseno"><span class="g">—</span><span>Divider</span></div>
+        <div class="tipo diseno"><span class="g">↕</span><span>Spacer</span></div>
+        <div class="tipo diseno"><span class="g">i</span><span>Info text</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive liveness check -->
+  <section class="seccion oscuro vida" id="vida">
+    <div class="envoltura vida-grid">
+      <div class="camara" id="camara" tabindex="0" role="application" aria-label="Liveness check demo. Move the cursor or your finger left and right, or use the left and right arrow keys." data-reto="izq">
+        <div class="esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="indicacion" id="indicacion">Turn left</div>
+        <span class="flecha-izq" aria-hidden="true">←</span>
+        <span class="flecha-der" aria-hidden="true">→</span>
+        <div class="rostro" aria-hidden="true">
+          <svg viewBox="0 0 200 250">
+            <ellipse class="guia" cx="100" cy="125" rx="96" ry="121"/>
+            <ellipse class="cabeza" id="cabeza" cx="100" cy="122" rx="70" ry="92"/>
+            <g class="rasgos" id="rasgos">
+              <path d="M62 92 q14 -8 26 0"/>
+              <path d="M112 92 q14 -8 26 0"/>
+              <ellipse class="ojo" cx="76" cy="110" rx="7" ry="7.5" id="ojoI"/>
+              <ellipse class="ojo" cx="124" cy="110" rx="7" ry="7.5" id="ojoD"/>
+              <path d="M100 116 v26 q-4 4 -10 2"/>
+              <path d="M80 168 q20 14 40 0"/>
+              <g class="malla"><circle cx="76" cy="110" r="2.6"/><circle cx="124" cy="110" r="2.6"/><circle cx="100" cy="142" r="2.6"/><circle cx="82" cy="170" r="2.6"/><circle cx="118" cy="170" r="2.6"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="antetitulo aparece">Liveness check</p>
+        <h2 class="titulo aparece" data-retraso="1">Try it.<br>Move the face.</h2>
+        <p class="bajada aparece" data-retraso="2">Move your cursor or finger over the camera.</p>
+        <ol class="retos" id="retos">
+          <li data-reto="izq"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>Turn left</li>
+          <li data-reto="der"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>Turn right</li>
+          <li data-reto="centro"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>Look straight ahead</li>
+        </ol>
+        <div class="resultado-vida" id="resultadoVida" aria-live="polite"></div>
+        <div class="vida-notas">
+          <span class="etiqueta"><b>●</b> In-house engine</span>
+          <span class="etiqueta"><b>●</b> Faces never sent to third parties</span>
+          <span class="etiqueta"><b>●</b> From computer to phone with a QR code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Your brand -->
+  <section class="seccion" id="marca">
+    <div class="envoltura marca-grid">
+      <div>
+        <p class="antetitulo aparece">Your own brand</p>
+        <h2 class="titulo aparece" data-retraso="1">Your customers<br>see your brand.</h2>
+        <p class="bajada aparece" data-retraso="2">Pick a color and watch the portal.</p>
+        <div class="muestras" id="muestras" role="group" aria-label="Sample colors">
+          <button class="muestra" data-c="#0f1c2e" data-n="Andes Capital" data-i="A" aria-pressed="true" aria-label="Ink, Andes Capital"></button>
+          <button class="muestra" data-c="#1f4fd1" data-n="Banco Austral" data-i="B" aria-pressed="false" aria-label="Blue, Banco Austral"></button>
+          <button class="muestra" data-c="#6d28a8" data-n="Cooperativa Sur" data-i="C" aria-pressed="false" aria-label="Purple, Cooperativa Sur"></button>
+          <button class="muestra" data-c="#b3362e" data-n="Rumbo Seguros" data-i="R" aria-pressed="false" aria-label="Red, Rumbo Seguros"></button>
+          <button class="muestra" data-c="#0b7a50" data-n="Verde Leasing" data-i="V" aria-pressed="false" aria-label="Green, Verde Leasing"></button>
+          <button class="muestra" data-c="#9a4a00" data-n="Cobre Factoring" data-i="F" aria-pressed="false" aria-label="Copper, Cobre Factoring"></button>
+        </div>
+      </div>
+      <div class="portal aparece" id="portal" data-retraso="1">
+        <div class="portal-cabeza"><span class="portal-logo" id="portalLogo">A</span><strong id="portalNombre">Andes Capital</strong></div>
+        <div class="portal-cuerpo">
+          <div class="portal-pasos"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <span class="etq">Legal name</span>
+          <div class="caja">Comercial Los Robles S.A.</div>
+          <span class="etq">Company tax ID (CUIT)</span>
+          <div class="caja">30-71234567-9</div>
+          <button class="boton-marca" tabindex="-1" aria-hidden="true">Next</button>
+        </div>
+        <div class="portal-pie"><img src="/img/formsis-simbolo.svg" alt="">Powered by Formsis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Control -->
+  <section class="seccion" id="control">
+    <div class="envoltura">
+      <p class="antetitulo aparece">Review panel</p>
+      <h2 class="titulo aparece" data-retraso="1">Everything under control.</h2>
+      <div class="mosaico">
+        <article class="tesela t-a aparece">
+          <div class="roles"><span class="rol"><i>O</i>Owner</span><span class="rol"><i>A</i>Admin</span><span class="rol"><i>R</i>Reviewer</span></div>
+          <div><h3>Your team, with permissions.</h3><p>Everyone sees what they need.</p></div>
+        </article>
+        <article class="tesela t-b aparece" data-retraso="1">
+          <ol class="bitacora">
+            <li><span>11:03</span><b>approved</b> Ana P. · stage 3</li>
+            <li><span>10:47</span><b>approved</b> Diego R. · stage 2</li>
+            <li><span>10:15</span><b>resubmitted</b> applicant</li>
+            <li><span>09:58</span><b>flagged</b> “Bylaws”</li>
+            <li><span>09:12</span><b>approved</b> Valentina M. · stage 1</li>
+          </ol>
+          <div><h3>A history of every step.</h3><p>Who, what and when.</p></div>
+        </article>
+        <article class="tesela t-c aparece">
+          <div class="observado"><div class="caja">bylaws_2019.pdf</div><span class="nota">Latest amendment is missing</span></div>
+          <div><h3>Field-by-field corrections.</h3><p>Customers only edit what was flagged.</p></div>
+        </article>
+        <article class="tesela t-d aparece" data-retraso="1">
+          <div class="niveles-mini" aria-hidden="true">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b></b>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b></b>
+            <i class="no"></i><b></b><i class="no"></i><b></b><i class="no"></i>
+          </div>
+          <div><h3>Up to 5 stages.</h3><p>Four-eyes principle built in.</p></div>
+        </article>
+        <article class="tesela t-e aparece" data-retraso="2">
+          <div class="exporta"><span>Business KYB <b>template</b></span><span>Individual KYC <b>template</b></span><span>submissions.csv <b>export</b></span></div>
+          <div><h3>Templates and CSV.</h3><p>Start today, take your data with you.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Integrations -->
+  <section class="seccion oscuro" id="conecta">
+    <div class="envoltura">
+      <p class="antetitulo aparece">Webhooks</p>
+      <h2 class="titulo aparece" data-retraso="1">Approved here.<br>Notified there.</h2>
+      <div class="conecta">
+        <div class="origen"><img src="/img/formsis-icono-180.png" alt="Formsis" width="84" height="84"></div>
+        <div class="cables" aria-hidden="true">
+          <svg viewBox="0 0 400 220" preserveAspectRatio="none" id="cables">
+            <path id="c0" d="M0 110 C 160 110, 240 30, 400 30"/>
+            <path id="c1" d="M0 110 C 160 110, 240 110, 400 110"/>
+            <path id="c2" d="M0 110 C 160 110, 240 190, 400 190"/>
+            </svg>
+          <span class="paquete" id="paquete"></span>
+        </div>
+        <div class="destinos">
+          <span class="destino" data-d="0">Your CRM</span>
+          <span class="destino" data-d="1">Core</span>
+          <span class="destino" data-d="2">ERP</span>
+        </div>
+      </div>
+<pre class="carga-util" aria-label="Sample notification"><span class="k">POST</span> https://your-system.com/formsis
+<span class="k">FormFlow-Signature:</span> t=1760000000,v1=<span class="v">5f9c…e21a</span>
+
+{ <span class="k">"event"</span>: <span class="v">"submission.approved"</span>, <span class="k">"form"</span>: <span class="v">"New customer"</span> }</pre>
+    </div>
+  </section>
+
+  <!-- 8. Closing -->
+  <section class="seccion oscuro cierre">
+    <img class="cierre-marca" src="/img/formsis-simbolo-claro.svg" alt="" aria-hidden="true">
+    <div class="envoltura">
+      <h2 class="titulo aparece">Your next customer, <em>approved today.</em></h2>
+      <div class="hero-cta aparece" data-retraso="1">
+        <a class="boton boton-sello" href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Book a demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="boton boton-linea" href="/en/about">Read all about Formsis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie-grid">
+      <img src="/img/formsis-logo-negativo.svg" alt="Formsis" width="120" height="28">
+      <nav aria-label="Footer">
+        <a href="/en/about">About Formsis</a>
+        <a href="/en/terms">Terms and conditions</a>
+        <a href="/en/privacy">Privacy policy</a>
+        <a href="https://app.formsis.com/f/pyyhBOQP6LLjeyz3kZiXi2-G">Contact</a>
+        <a href="/?idioma=es" hreflang="es" lang="es">Español</a>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© <span id="anio">2026</span> Formsis</span><span class="mono">From form to approval.</span></div>
+  </div>
+</footer>
+</body>
+</html>

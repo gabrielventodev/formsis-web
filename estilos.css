@@ -88,6 +88,7 @@ button { font: inherit; color: inherit; }
 .nav-links a { color: var(--texto-osc); text-decoration: none; font-weight: 600; font-size: 15px; opacity: 0.85; transition: opacity 0.2s; }
 .nav-links a:hover { opacity: 1; }
 .nav-links a.boton { opacity: 1; }
+.nav-links a.idioma { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; padding: 4px 10px; border: 1px solid currentColor; border-radius: 999px; }
 .nav.solida { background: rgba(15, 28, 46, 0.95); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-color: var(--linea-osc); }
 .nav-clara { position: sticky; background: rgba(244, 246, 247, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--niebla); }
 .nav-clara .nav-links a { color: var(--tinta); }
@@ -95,6 +96,7 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 860px) {
   .nav-links a:not(.boton) { display: none; }
+  .nav-links a.idioma { display: inline-block; }
   .nav-links { gap: 10px; }
 }
 

@@ -5,6 +5,9 @@
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // Textos que arma el script: en español, o en inglés en las páginas de /en/ (<html lang="en">).
+  var ingles = document.documentElement.lang === "en";
+  var tx = function (es, en) { return ingles ? en : es; };
 
   var anio = $("#anio");
   if (anio) anio.textContent = String(new Date().getFullYear());
@@ -112,14 +115,16 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
   var BANDERA = '<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><circle cx="15" cy="10" r="2" fill="#f6b40e"/></svg>';
   var PLANTILLAS = {
-    nombre: '<span class="etq">Nombre completo</span><div class="caja"><span class="escribe" data-texto="Camila Fernández"></span></div>',
-    rut: '<span class="etq">DNI</span><div class="caja"><span class="escribe" data-texto="30.123.456"></span><span class="ok">' + CHECK + 'válido</span></div>',
-    telefono: '<span class="etq">Teléfono</span><div class="caja">' + BANDERA + '<span class="escribe" data-texto="+54 9 11 6123 4567"></span></div>',
-    documento: '<span class="etq">Estatutos de la empresa</span><div class="caja"><div class="archivo"><span class="pdf">PDF</span><span>estatutos.pdf <small>· 2,4 MB</small></span><span class="carga"><i></i></span></div></div>',
-    firma: '<span class="etq">Firma</span><div class="caja firma"><svg viewBox="0 0 300 56" aria-hidden="true"><path d="M10 40 C 22 10, 34 8, 38 30 S 52 52, 62 26 S 80 12, 84 34 C 88 46, 100 44, 108 30 C 114 20, 124 22, 128 34 C 132 42, 150 40, 170 28 M 150 44 C 190 40, 240 36, 290 30"/></svg></div>',
-    vida: '<span class="etq">Prueba de vida</span><div class="caja"><span class="ovalo-mini"></span><span>Selfie en vivo</span><span class="ok">' + CHECK + 'persona real</span></div>'
+    nombre: '<span class="etq">' + tx("Nombre completo", "Full name") + '</span><div class="caja"><span class="escribe" data-texto="Camila Fernández"></span></div>',
+    rut: '<span class="etq">' + tx("DNI", "ID number") + '</span><div class="caja"><span class="escribe" data-texto="30.123.456"></span><span class="ok">' + CHECK + tx("válido", "valid") + '</span></div>',
+    telefono: '<span class="etq">' + tx("Teléfono", "Phone") + '</span><div class="caja">' + BANDERA + '<span class="escribe" data-texto="+54 9 11 6123 4567"></span></div>',
+    documento: '<span class="etq">' + tx("Estatutos de la empresa", "Company bylaws") + '</span><div class="caja"><div class="archivo"><span class="pdf">PDF</span><span>' + tx("estatutos.pdf <small>· 2,4 MB</small>", "bylaws.pdf <small>· 2.4 MB</small>") + '</span><span class="carga"><i></i></span></div></div>',
+    firma: '<span class="etq">' + tx("Firma", "Signature") + '</span><div class="caja firma"><svg viewBox="0 0 300 56" aria-hidden="true"><path d="M10 40 C 22 10, 34 8, 38 30 S 52 52, 62 26 S 80 12, 84 34 C 88 46, 100 44, 108 30 C 114 20, 124 22, 128 34 C 132 42, 150 40, 170 28 M 150 44 C 190 40, 240 36, 290 30"/></svg></div>',
+    vida: '<span class="etq">' + tx("Prueba de vida", "Liveness check") + '</span><div class="caja"><span class="ovalo-mini"></span><span>' + tx("Selfie en vivo", "Live selfie") + '</span><span class="ok">' + CHECK + tx("persona real", "real person") + '</span></div>'
   };
-  var NOMBRES = { nombre: "Nombre", rut: "DNI", telefono: "Teléfono", documento: "Documento", firma: "Firma", vida: "Prueba de vida" };
+  var NOMBRES = ingles
+    ? { nombre: "Name", rut: "ID number", telefono: "Phone", documento: "Document", firma: "Signature", vida: "Liveness check" }
+    : { nombre: "Nombre", rut: "DNI", telefono: "Teléfono", documento: "Documento", firma: "Firma", vida: "Prueba de vida" };
   var ficha = $("#ficha");
   if (ficha) {
     var lista = $("#campos"), vacio = $("#vacio"), enviar = $("#enviar"), estado = $("#estadoFicha");
@@ -139,7 +144,7 @@
     }
     function actualizar() {
       var n = agregados.length;
-      contador.textContent = n + (n === 1 ? " campo" : " campos");
+      contador.textContent = n + (n === 1 ? tx(" campo", " field") : tx(" campos", " fields"));
       barra.style.width = Math.round((n / chips.length) * 100) + "%";
       enviar.disabled = n < 2;
       vacio.hidden = n > 0;
@@ -153,7 +158,7 @@
       lista.appendChild(li);
       $$(".escribe", li).forEach(escribir);
       var chip = $('.chip[data-campo="' + tipo + '"]');
-      if (chip) { chip.disabled = true; chip.setAttribute("aria-label", NOMBRES[tipo] + ", agregado"); }
+      if (chip) { chip.disabled = true; chip.setAttribute("aria-label", NOMBRES[tipo] + tx(", agregado", ", added")); }
       actualizar();
     }
     function fijarEstado(clave, texto) { estado.setAttribute("data-e", clave); estado.textContent = texto; }
@@ -175,10 +180,10 @@
     enviar.addEventListener("click", function () {
       enviar.disabled = true;
       chips.forEach(function (c) { c.disabled = true; });
-      fijarEstado("enviado", "Enviado");
-      esperar(function () { fijarEstado("revision", "En revisión"); }, 900);
+      fijarEstado("enviado", tx("Enviado", "Submitted"));
+      esperar(function () { fijarEstado("revision", tx("En revisión", "In review")); }, 900);
       esperar(function () {
-        fijarEstado("aprobado", "Aprobado");
+        fijarEstado("aprobado", tx("Aprobado", "Approved"));
         ficha.classList.add("aprobada");
         var r = $("#reiniciar");
         esperar(function () { r.focus({ preventScroll: true }); }, 900);
@@ -190,7 +195,7 @@
       ficha.classList.remove("aprobada");
       $$(".campo", lista).forEach(function (li) { li.remove(); });
       chips.forEach(function (c) { c.disabled = false; c.removeAttribute("aria-label"); });
-      estado.removeAttribute("data-e"); estado.textContent = "Borrador";
+      estado.removeAttribute("data-e"); estado.textContent = tx("Borrador", "Draft");
       actualizar();
       if (chips[0]) chips[0].focus({ preventScroll: true });
     });
@@ -234,13 +239,13 @@
     var nodos = $$("#cadena .nivel"), uniones = $$("#cadena .union"), est = $("#estadoCadena");
     if (!nodos.length) return;
     nodos.concat(uniones).forEach(function (n) { n.classList.remove("ok"); });
-    est.setAttribute("data-e", "revision"); est.textContent = "En revisión";
+    est.setAttribute("data-e", "revision"); est.textContent = tx("En revisión", "In review");
     if (!activa) return;
     var orden = [nodos[0], uniones[0], nodos[1], uniones[1], nodos[2]];
     orden.forEach(function (el, i) {
       cadenaTimers.push(setTimeout(function () { el.classList.add("ok"); }, reducido ? 0 : 400 + i * 450));
     });
-    cadenaTimers.push(setTimeout(function () { est.setAttribute("data-e", "aprobado"); est.textContent = "Aprobado"; }, reducido ? 0 : 400 + orden.length * 450));
+    cadenaTimers.push(setTimeout(function () { est.setAttribute("data-e", "aprobado"); est.textContent = tx("Aprobado", "Approved"); }, reducido ? 0 : 400 + orden.length * 450));
   }
   var escenaActual = -1;
   function mostrarEscena(i) {
@@ -296,7 +301,9 @@
   if (camara) {
     var rasgos = $("#rasgos"), cabeza = $("#cabeza"), indicacion = $("#indicacion");
     var resultado = $("#resultadoVida"), itemsReto = $$("#retos li");
-    var orden = ["izq", "der", "centro"], textos = { izq: "Gira a la izquierda", der: "Gira a la derecha", centro: "Mira al frente" };
+    var orden = ["izq", "der", "centro"], textos = ingles
+      ? { izq: "Turn left", der: "Turn right", centro: "Look straight ahead" }
+      : { izq: "Gira a la izquierda", der: "Gira a la derecha", centro: "Mira al frente" };
     var actual = 0, giro = 0;
     function pintarGiro() {
       rasgos.style.transform = "translateX(" + (giro * 30).toFixed(1) + "px)";
@@ -314,8 +321,8 @@
       if (actual >= orden.length) {
         camara.removeAttribute("data-reto");
         camara.classList.add("lista");
-        indicacion.textContent = "Listo";
-        resultado.innerHTML = '<span class="estado" data-e="aprobado">Persona real · 0,98</span><button class="texto-boton" type="button" id="repetirVida">Repetir</button>';
+        indicacion.textContent = tx("Listo", "Done");
+        resultado.innerHTML = '<span class="estado" data-e="aprobado">' + tx("Persona real · 0,98", "Real person · 0.98") + '</span><button class="texto-boton" type="button" id="repetirVida">' + tx("Repetir", "Try again") + '</button>';
         $("#repetirVida").addEventListener("click", reiniciarVida);
         return;
       }

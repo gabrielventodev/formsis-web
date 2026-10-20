@@ -4,6 +4,8 @@ Sitio de presentación de Formsis: **https://formsis.com**
 
 - `index.html`: inicio interactivo (arma un formulario, prueba de vida, marca propia…)
 - `informacion.html`: toda la información del producto
+- `contadores.html` y `inmobiliarias.html`: páginas por sector, solo en español (no están en el menú;
+  se enlazan desde el pie). Su selector EN lleva al inicio en inglés.
 - `terminos.html` y `privacidad.html`: textos legales (borrador, revisar con un abogado)
 - `404.html`, `estilos.css`, `app.js`, `fuentes/`, `img/`
 - `en/`: la versión en inglés (`index`, `about`, `terms`, `privacy`, `404`)

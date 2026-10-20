@@ -2,7 +2,7 @@
 // La CSP de Caddy (formsis-v2, deploy/Caddyfile) permite googletagmanager.com y google-analytics.com.
 // Con ID_MEDICION vacío no se carga nada.
 (function () {
-  var ID_MEDICION = 'G-XXXXXXXXXX';
+  var ID_MEDICION = 'G-0NFENLF2C7';
   if (!/^G-[A-Z0-9]+$/.test(ID_MEDICION) || ID_MEDICION === 'G-XXXXXXXXXX') return;
 
   window.dataLayer = window.dataLayer || [];

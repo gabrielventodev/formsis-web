@@ -25,6 +25,14 @@ HTML, CSS y JavaScript sin compilar ni dependencias. Sin scripts ni estilos en l
 servidor usa una CSP estricta (`script-src 'self'; style-src 'self'`): cualquier cambio de estilo
 va en `estilos.css` y cualquier script en `app.js`.
 
+## Analítica
+
+`analitica.js` carga Google Analytics 4 en todas las páginas (español e inglés). El ID de medición
+(`G-...`) está en la constante `ID_MEDICION`; si queda el valor de ejemplo, no se carga nada. La CSP de
+Caddy (formsis-v2) permite `googletagmanager.com` y `google-analytics.com`. Una página nueva tiene que
+incluir `<script src="/analitica.js" async></script>` en el `<head>`. Está explicado en la política de
+privacidad (sección Cookies) en los dos idiomas.
+
 ## Ver en local
 
 ```bash

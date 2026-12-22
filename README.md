@@ -25,6 +25,13 @@ HTML, CSS y JavaScript sin compilar ni dependencias. Sin scripts ni estilos en l
 servidor usa una CSP estricta (`script-src 'self'; style-src 'self'`): cualquier cambio de estilo
 va en `estilos.css` y cualquier script en `app.js`.
 
+## Buscadores (SEO)
+
+Cada página lleva su `<link rel="canonical">` sin `.html`. Una página nueva se agrega a `sitemap.xml` y
+se enlaza desde otra con un texto descriptivo. `robots.txt` deja pasar a todos, incluidos los buscadores con IA.
+No actives la redirección por país sin excluir a los rastreadores: Googlebot rastrea desde EE. UU. y
+dejaría de ver las páginas en español.
+
 ## Analítica
 
 `analitica.js` carga Google Analytics 4 en todas las páginas (español e inglés). El ID de medición
